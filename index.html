@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time de TI | Central de Treinamentos</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --bg: #050a10;
+            --card: #111827;
+            --text: #f3f4f6;
+            --accent: #1e293b;
+            --pdf-btn: #ff4757; /* Cor do botão Abrir PDF */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        header {
+            background: rgba(5, 10, 16, 0.95);
+            border-bottom: 2px solid var(--primary);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        .logo { font-size: 20px; font-weight: 900; text-align: center; }
+        .logo span { color: var(--primary); font-family: 'JetBrains Mono'; }
+
+        /* SELEÇÃO DE MÓDULOS (TABS) */
+        .module-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px 0;
+            background: var(--accent);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            color: #fff;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-size: 13px;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: var(--bg);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* PLAYER PRINCIPAL */
+        .video-highlight { padding: 30px 0; background: #080f1a; }
+        .video-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        .video-info { margin-top: 20px; }
+        .video-info h1 { font-size: 22px; color: var(--primary); }
+        .video-info p { color: #94a3b8; font-size: 14px; }
+
+        /* LISTA DINÂMICA */
+        .course-list { padding: 40px 0 20px 0; }
+        .course-item {
+            background: var(--card);
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+        .course-item:hover { border-color: var(--primary); transform: translateX(5px); }
+        .play-status { color: var(--primary); font-family: 'JetBrains Mono'; font-weight: bold; }
+
+        /* --- NOVA SEÇÃO PDF (ESTILO DA IMAGEM) --- */
+        .pdf-section { padding-bottom: 60px; }
+        .pdf-title {
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+            text-transform: uppercase;
+        }
+        .pdf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .pdf-card {
+            background: var(--card);
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 0.3s;
+        }
+        .pdf-card:hover { transform: translateY(-5px); }
+        .pdf-icon {
+            width: 40px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        .pdf-card h3 { font-size: 16px; margin-bottom: 10px; }
+        .pdf-card p { font-size: 13px; color: #94a3b8; margin-bottom: 25px; min-height: 40px; }
+        .btn-pdf {
+            background: var(--pdf-btn);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 12px;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-pdf:hover { filter: brightness(1.2); box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3); }
+
+        footer { text-align: center; padding: 30px; font-size: 11px; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">> TIME DE <span>TI</span> | Central de Treinamento</div>
+        </div>
+    </header>
+
+    <nav class="module-selector">
+        <button class="tab-btn active" onclick="loadModule('impressora')">CONFIG. IMPRESSORA</button>
+        <button class="tab-btn" onclick="loadModule('coletor')">FORMATAÇÃO COLETOR</button>
+        <button class="tab-btn" onclick="loadModule('tablet')">CONFIG. TABLET</button>
+    </nav>
+
+    <section class="video-highlight">
+        <div class="container">
+            <div class="video-wrapper">
+                <iframe id="mainPlayer" src="https://www.youtube.com/embed/S9uPNppGsGo" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <h1 id="videoTitle">Selecione uma aula abaixo</h1>
+                <p id="videoDesc">Escolha um módulo e clique na aula desejada para iniciar o treinamento técnico.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="course-list">
+        <div class="container" id="lessonList"></div>
+    </main>
+
+    <section class="pdf-section">
+        <div class="container">
+            <h2 class="pdf-title">Aulas e Manuais (PDF)</h2>
+            <div class="pdf-grid">
+                
+                <div class="pdf-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="pdf-icon" alt="PDF">
+                    <h3>Colocar no Domínio</h3>
+                    <p>Manual passo a passo para inserir máquinas no AD e DNS.</p>
+                    <a href="#" class="btn-pdf">ABRIR PDF</a>
+                </div>
+
+                <div class="pdf-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="pdf-icon" alt="PDF">
+                    <h3>Comandos CMD</h3>
+                    <p>Lista de comandos essenciais para diagnóstico de rede e sistema.</p>
+                    <a href="#" class="btn-pdf">ABRIR PDF</a>
+                </div>
+
+                <div class="pdf-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="pdf-icon" alt="PDF">
+                    <h3>Formatação de PC</h3>
+                    <p>Guia de configuração de BIOS e instalação limpa do Windows.</p>
+                    <a href="#" class="btn-pdf">ABRIR PDF</a>
+                </div>
+
+                <div class="pdf-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="pdf-icon" alt="PDF">
+                    <h3>Config. Impressora</h3>
+                    <p>Procedimento para instalação de drivers e calibração térmica.</p>
+                    <a href="#" class="btn-pdf">ABRIR PDF</a>
+                </div>
+
+                <div class="pdf-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="pdf-icon" alt="PDF">
+                    <h3>Formatação Coletor</h3>
+                    <p>Hard reset e configuração de coletores Zebra.</p>
+                    <a href="#" class="btn-pdf">ABRIR PDF</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>&copy; 2026 Time de TI - Plataforma de Conhecimento Livre</footer>
+
+    <script>
+        const modules = {
+            impressora: [
+                { id: 'aq1peLMcU24', title: '01. Instalação de Driver', desc: 'Como configurar os drivers de impressoras Zebra e laser via USB e Rede.' },
+                { id: 'S9uPNppGsGo', title: '02. Configuração da Impressora por IP', desc: 'Passo a passo para calibrar o sensor de gap e black mark.' }
+            ],
+            coletor: [
+                { id: 'K5_vst6Bvpw', title: '01. Hard Reset Coletor Android', desc: 'Procedimento de restauração de fábrica para modelos Zebra.' },
+                { id: 'leE87iIAtXo', title: '02. Instalação de Software', desc: 'Configurando o emulador de terminal para sistemas de WMS.' }
+            ],
+            tablet: [
+                { id: 'aq1peLMcU24', title: '01. Configuração de Conta ', desc: 'Preparando o tablet para uso corporativo com gerenciamento remoto.' },
+                { id: 'S9uPNppGsGo', title: '02. Modo Quiosque e Restrições', desc: 'Como travar o tablet para rodar apenas o aplicativo da empresa.' }
+            ]
+        };
+
+        function loadModule(moduleKey) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+
+            const listContainer = document.getElementById('lessonList');
+            listContainer.innerHTML = ''; 
+
+            modules[moduleKey].forEach((lesson, index) => {
+                const item = document.createElement('div');
+                item.className = 'course-item';
+                item.onclick = () => changeVideo(lesson.id, lesson.title, lesson.desc);
+                item.innerHTML = `
+                    <div class="play-status">${(index + 1).toString().padStart(2, '0')}</div>
+                    <div class="item-text">
+                        <h3>${lesson.title}</h3>
+                    </div>
+                `;
+                listContainer.appendChild(item);
+            });
+
+            const first = modules[moduleKey][0];
+            changeVideo(first.id, first.title, first.desc);
+        }
+
+        function changeVideo(id, title, desc) {
+            document.getElementById('mainPlayer').src = "https://www.youtube.com/embed/" + id + "?autoplay=1";
+            document.getElementById('videoTitle').innerText = title;
+            document.getElementById('videoDesc').innerText = desc;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = () => loadModule('impressora');
+    </script>
+</body>
+</html>
